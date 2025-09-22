@@ -1,4 +1,4 @@
-// backend/server.js
+// backend
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -9,19 +9,19 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
-app.use(cors({ origin: 'http://localhost:3000' })); // frontend ka URL allow karo
+app.use(cors({ origin: 'http://localhost:3000' })); 
 
-// Dummy user (for demo)
+// user for demo
 const users = [
   {
     id: 1,
     email: 'user@gmail.com',
-    // password: "password123" (hash karke rakha)
+    // password  
     passwordHash: bcrypt.hashSync('password123', 10),
   },
 ];
 
-// POST /api/login
+// api
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   const user = users.find(u => u.email === email);
@@ -35,7 +35,7 @@ app.post('/api/login', async (req, res) => {
   res.json({ token, user: { id: user.id, email: user.email } });
 });
 
-// Protected route example
+// route
 app.get('/api/protected', (req, res) => {
   const authHeader = req.headers.authorization;
   if (!authHeader) return res.status(401).json({ message: 'No token provided' });
@@ -50,3 +50,4 @@ app.get('/api/protected', (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`✅ Server running on http://localhost:${PORT}`));
+
